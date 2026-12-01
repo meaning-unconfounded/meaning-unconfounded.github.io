@@ -52,7 +52,7 @@ body{
     radial-gradient(900px 480px at -5% 30%, rgba(160,208,224,.05), transparent 50%),
     radial-gradient(700px 420px at 100% 85%, rgba(201,168,96,.04), transparent 45%),
     var(--bg);
-  min-height:100vh; color:var(--ink);
+  min-height:100vh;min-height:100svh; color:var(--ink);
   overflow-x:hidden;
 }
 html::before,html::after{content:"";position:fixed;pointer-events:none;z-index:9990}
@@ -662,7 +662,7 @@ footer.master .pulse-row svg{flex-shrink:0}
   align-items: center;
   gap: 12px;
   color: var(--accent-color);
-  font: 600 10px/1.4 var(--sans);
+  font: 600 11px/1.4 var(--sans);
   letter-spacing: .25em;
   text-transform: uppercase;
   margin: 0 0 20px;
@@ -714,7 +714,7 @@ footer.master .pulse-row svg{flex-shrink:0}
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: rgba(244, 236, 255, .7);
@@ -737,7 +737,7 @@ footer.master .pulse-row svg{flex-shrink:0}
   justify-content: space-between;
   gap: 12px;
   color: rgba(244, 236, 255, .5);
-  font: 500 8px/1.4 var(--sans);
+  font: 500 11px/1.4 var(--sans);
   letter-spacing: .15em;
   text-transform: uppercase;
   pointer-events: none;
@@ -803,7 +803,7 @@ footer.master .pulse-row svg{flex-shrink:0}
 .cinema-ring svg { display: block; margin-left: 3px; }
 .cinema-ring span {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .24em;
   text-transform: uppercase;
   font-weight: 700;
@@ -831,9 +831,9 @@ footer.master .pulse-row svg{flex-shrink:0}
   .cinema-hero .cinema-title { font-size: clamp(48px, 13.5vw, 78px); }
   .cinema-band .cinema-title { font-size: clamp(32px, 10vw, 52px); }
   .cinema-top { display: none; }
-  .cinema-footer { font-size: 7px; letter-spacing: .1em; }
+  .cinema-footer { font-size: 11px; letter-spacing: .1em; }
   .cinema-ring { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
-  .cinema-ring span { font-size: 8px; letter-spacing: .2em; }
+  .cinema-ring span { font-size: 11px; letter-spacing: .2em; }
 }
 
 .cinema-hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-4;pointer-events:none;transition:opacity .6s ease}
@@ -937,7 +937,7 @@ footer.master .pulse-row svg{flex-shrink:0}
   padding-bottom: clamp(48px, 6vw, 72px) !important;
 }
 .cinema-band .cinema-kicker {
-  font-size: 9px !important;
+  font-size: 11px !important;
   margin-bottom: 12px !important;
 }
 .cinema-band .cinema-sub {
@@ -1472,7 +1472,7 @@ html{scrollbar-color:rgba(198,161,91,.5) transparent}
   <p>Do not trust a badge. Open the chain.</p>
 </div>
 <section>
-  <table class="facts">
+  <div class="eros-tscroll" style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch"><table class="facts">
     <tr><th>Chain</th><td>PulseChain (primary). Ethereum twin exists with thinner liquidity.</td></tr>
     <tr><th>Pulse contract</th><td><code>0x0f1B7cfFC37547C5d189B08F255B60aa394C62cf</code></td></tr>
     <tr><th>ETH contract</th><td><code>0xc0366e013BDD46946b7F22118E1af489b1693e0f</code></td></tr>
@@ -1486,7 +1486,7 @@ html{scrollbar-color:rgba(198,161,91,.5) transparent}
     <tr><th>Docs</th><td><a href="https://eros.gitbook.io/eros-docs/" target="_blank" rel="noopener">eros.gitbook.io/eros-docs</a></td></tr>
     <tr><th>Bridge</th><td><a href="https://bridge.pulsechain.com" target="_blank" rel="noopener">bridge.pulsechain.com</a> only</td></tr>
     <tr><th>DEX</th><td><a href="https://pulsex.com" target="_blank" rel="noopener">pulsex.com</a> · <a href="https://piteas.io" target="_blank" rel="noopener">piteas.io</a></td></tr>
-  </table>
+  </table></div>
   <h3>How to verify</h3>
   <ol class="steps">
     <li>PulseScan: read <code>owner()</code>: expect zero address if renounced.</li>
@@ -1604,12 +1604,12 @@ html{scrollbar-color:rgba(198,161,91,.5) transparent}
   <h3>Impermanent loss: plain language</h3>
   <p>When you LP two assets, the AMM keeps rebalancing as prices move. Compared with simply holding both tokens in your wallet, the LP position often ends with <em>less</em> of the asset that pumped and <em>more</em> of the one that lagged. That gap is impermanent loss, “impermanent” only until you exit; then it is realized.</p>
   <p><strong>Worked sketch (illustrative, not a promise).</strong> You LP $100 EROS + $100 TITANX (equal value). EROS triples versus TITANX. Arb trades the pool toward the new ratio. On exit you hold more TITANX and less EROS than a pure hold of both. Fees earned during the path may offset some or none of that gap, depending on volume, time, and fee tier. A quiet pool with a huge move is the painful case: IL without fee income.</p>
-  <table class="facts">
+  <div class="eros-tscroll" style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch"><table class="facts">
     <tr><th>Situation</th><td>What often happens</td></tr>
     <tr><th>Prices sideways + volume</th><td>Fees can dominate; IL small</td></tr>
     <tr><th>One side pumps hard + quiet book</th><td>IL large; fees may not cover</td></tr>
     <tr><th>Both move together</th><td>IL smaller; still not zero</td></tr>
-  </table>
+  </table></div>
   <p><strong>IL is the cost of continuous market-making, not a glitch.</strong> Spot holding is a different tool. Choose on purpose.</p>
   <div class="axiom"><b>Poolonomics</b> Depth without demand is a museum. Demand without depth is a spike that dies. Bond both: and understand IL first.</div>
 </section>
@@ -1915,12 +1915,12 @@ html{scrollbar-color:rgba(198,161,91,.5) transparent}
 
 <section>
   <p><strong>Heart stack:</strong> PLS, PLSX, HEX, INC. <strong>Atropa lane:</strong> Atropa, pDAI, Bear. <strong>TitanX/BOT:</strong> ETH-origin; EROS as Pulse bonding hub in community practice.</p>
-  <table class="facts">
+  <div class="eros-tscroll" style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch"><table class="facts">
     <tr><th>EROS</th><td>5% (2/1/1/1) · renounced · no team treasury in fee design · Pulse primary</td></tr>
     <tr><th>pTGC / forks</th><td>Different fees &amp; governance: do not copy assumptions</td></tr>
     <tr><th>TitanX</th><td>ETH-centric; EROS does not replace it</td></tr>
     <tr><th>HEX / PLSX</th><td>Different products; shared chain culture</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <div class="part-break" id="erosx-layer">
@@ -2188,7 +2188,7 @@ html{scrollbar-color:rgba(198,161,91,.5) transparent}
   <details><summary>How do I exit?</summary><p>Sell or withdraw LP subject to liquidity, slippage, fees. No guaranteed buyer.</p></details>
 
   <h3>Glossary</h3>
-  <table class="facts">
+  <div class="eros-tscroll" style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch"><table class="facts">
     <tr><th>AMM</th><td>Automated market maker: pool that prices swaps by formula (e.g. PulseX)</td></tr>
     <tr><th>PRC-20</th><td>PulseChain token standard (parallel to ERC-20)</td></tr>
     <tr><th>Slippage</th><td>Difference between quoted and executed price</td></tr>
@@ -2205,7 +2205,7 @@ html{scrollbar-color:rgba(198,161,91,.5) transparent}
     <tr><th>pDAI fulcrum</th><td>Conditional thesis: pDAI as settlement/routing unit + replenishment flywheel</td></tr>
     <tr><th>Atropa mycelium</th><td>Framing of Atropa/Treasury network as fractal, beyond-Web3 coordination on Pulse</td></tr>
     <tr><th>Cut the thread</th><td>Atropos metaphor: exit inherited permissioned architecture toward open settlement</td></tr>
-  </table>
+  </table></div>
 
   <h3>Further reading (optional · not required for the instrument)</h3>
   <p>Builders who want metal-up symbolic and array craft sometimes point at Mark Tarver’s <em>Book of Shen</em> and <em>Logic, Proof and Computation</em>, and array programming in K. Those texts are not prerequisites for verifying EROS or adding LP.</p>
@@ -2316,7 +2316,7 @@ code, kbd, samp, td, th { overflow-wrap: anywhere; }
 pre { max-width: 100%; overflow-x: auto; }
 table { max-width: 100%; }
 /* reader panel: never taller than a short (landscape) screen */
-#rdPanel { max-height: min(70vh, calc(100vh - 9.5rem)); max-height: min(70vh, calc(100dvh - 9.5rem)); }
+#rdPanel { max-height:min(70vh, calc(100vh - 9.5rem));max-height:min(70vh, calc(100svh - 9.5rem)); max-height: min(70vh, calc(100dvh - 9.5rem)); }
 /* === end device-safety v3.3 === */
 
 
