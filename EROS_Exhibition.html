@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06020f">
-<title>EROS — Cinematic Exhibition · Five Posters + 177 Films</title>
+<title>EROS · Cinematic Exhibition · Five Posters + 177 Films</title>
 <meta name="description" content="The EROS cinematic exhibition: an autoplaying film loop, five posters in holographic frames with every word printed, the books behind them, and the 177-film library. One tap each.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="EROS — Cinematic Exhibition">
-<meta property="og:description" content="Five holographic posters with every word printed, the books behind them, and the 177-film library — over an autoplaying film loop.">
+<meta property="og:title" content="EROS · Cinematic Exhibition">
+<meta property="og:description" content="Five holographic posters with every word printed, the books behind them, and the 177-film library, over an autoplaying film loop.">
 <meta property="og:image" content="https://meaning-unconfounded.github.io/images/Eros_5.jpg">
 <meta property="og:image:width" content="1170"><meta property="og:image:height" content="1280">
 <meta name="twitter:card" content="summary_large_image">
@@ -332,7 +332,7 @@ nav{transition:transform .28s ease}
 .pcap{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;margin:0 2px 2px;padding:11px 18px;border-radius:0 0 20px 20px;background:#0a0418;font:600 12.5px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .pcap span:last-child{color:var(--a,var(--mag))}
 .pframe.imgerr .pimg{min-height:120px;display:flex;align-items:center;justify-content:center}
-.pframe.imgerr .pimg::after{content:"Image not found at the repository — check images/Eros_" attr(data-p) ".jpg";color:var(--mute);font:600 14px var(--b);padding:20px}
+.pframe.imgerr .pimg::after{content:"Image not found at the repository: check images/Eros_" attr(data-p) ".jpg";color:var(--mute);font:600 14px var(--b);padding:20px}
 .pframe.imgerr img{display:none}
 /* full-width layout (wide diptychs) */
 .pfull .pframe{margin:0 auto}
@@ -439,6 +439,17 @@ nav{transition:transform .28s ease}
 .hero.is-open .hv.live{animation:none}
 .hero.is-open #sweep.go,.flash.go{animation:none!important;opacity:0!important}
 }
+
+/* ===== v3: hero poster strip, poster dividers ===== */
+.pstripw{position:absolute!important;left:50%;transform:translateX(-50%);bottom:clamp(84px,13vh,120px);z-index:5;width:min(92vw,560px);display:flex;flex-direction:column;align-items:center;gap:9px}
+.pstrip-l{font:700 11.5px/1 var(--b);letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.pstrip{display:flex;gap:clamp(7px,1.6vw,14px);justify-content:center;width:100%}
+.pstrip a{position:relative;flex:1 1 0;max-width:100px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#0a0418;border:1.5px solid color-mix(in srgb,var(--a) 75%,transparent);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--a) 70%,transparent);transition:transform .3s,box-shadow .3s}
+.pstrip a:hover,.pstrip a:focus-visible{transform:translateY(-4px) scale(1.05);text-decoration:none}
+.pstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.pstrip span{position:absolute;left:0;right:0;bottom:0;padding:16px 0 5px;text-align:center;font:800 12px/1 var(--d);color:#fff;background:linear-gradient(transparent,rgba(6,2,15,.88))}
+@media(max-height:560px){.pstrip-l{display:none}.pstripw{bottom:70px}}
+.poster:not(:last-child)::after{content:"";display:block;height:2px;margin:clamp(44px,6vw,84px) auto 0;width:min(100%,520px);border-radius:2px;background:linear-gradient(90deg,transparent,#ff5ad9,#a855f7,#4be1f0,transparent);opacity:.55}
 </style>
 </head>
 <body>
@@ -449,7 +460,7 @@ nav{transition:transform .28s ease}
 </nav>
 <button class="navtab" type="button" aria-label="Show the menu">Menu</button>
 
-<header class="hero" id="top" aria-label="EROS film loop, sound off by default">
+<header class="hero" id="top" aria-label="EROS cinematic film loop">
 <div class="hposter"></div>
 <video class="hv" playsinline preload="auto"></video><video class="hv" playsinline preload="none"></video>
 <div class="shade"></div>
@@ -458,9 +469,11 @@ nav{transition:transform .28s ease}
 <div class="nowp" id="nowp" aria-hidden="true"><span class="np-n" id="npn"></span><span class="np-t" id="npt"></span></div>
 <h1>EROS</h1>
 
+<div class="pstripw"><span class="pstrip-l">Five new posters · tap one</span><div class="pstrip"><a href="#p1" style="--a:#4be1f0" aria-label="Poster 1: The Living Egg &amp; The Four Operators"><img src="https://meaning-unconfounded.github.io/images/Eros_1.jpg" alt="" loading="eager" decoding="async"><span>01</span></a><a href="#p2" style="--a:#e8c25a" aria-label="Poster 2: One Egg, Four Operators, One Architecture"><img src="https://meaning-unconfounded.github.io/images/Eros_2.jpg" alt="" loading="eager" decoding="async"><span>02</span></a><a href="#p3" style="--a:#a855f7" aria-label="Poster 3: The Iteration Cycle &amp; the Four Doors"><img src="https://meaning-unconfounded.github.io/images/Eros_3.jpg" alt="" loading="eager" decoding="async"><span>03</span></a><a href="#p4" style="--a:#ff5ad9" aria-label="Poster 4: One Universe, One Connection, Infinite Possibilities"><img src="https://meaning-unconfounded.github.io/images/Eros_4.jpg" alt="" loading="eager" decoding="async"><span>04</span></a><a href="#p5" style="--a:#e040fb" aria-label="Poster 5: EROS: The Living Universe"><img src="https://meaning-unconfounded.github.io/images/Eros_5.jpg" alt="" loading="eager" decoding="async"><span>05</span></a></div></div>
 <a class="scrolldown" href="#posters">The exhibition<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
 
 <div class="hud" id="hud"><span id="stat">Film 1</span></div>
+<button class="snd" id="snd" type="button" aria-pressed="false">Enable sound</button>
 </header>
 <div class="beat" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#ff5ad9"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#4be1f0"/></linearGradient></defs><path d="M0 22H470l14-12 14 28 16-38 16 30 12-8H1200" fill="none" stroke="url(#bg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
@@ -481,13 +494,12 @@ nav{transition:transform .28s ease}
 </div></section>
 
 
-<div class="chap" id="posters-ch" style="--bg:url('https://meaning-unconfounded.github.io/images/Eros_5.jpg')"><div class="cin rv"><span class="cn">01</span><div><h2>The posters</h2><p class="learn"><b>You will read</b> every word of the five cinematic posters.</p><p class="take">The images presented large, the text printed beside them.</p></div></div></div>
+<div class="chap" id="posters-ch" style="--bg:url('https://meaning-unconfounded.github.io/images/Eros_5.jpg')"><div class="cin rv"><span class="cn">01</span><div><h2>Five posters, every word printed</h2><p class="learn"><b>You will read</b> every word of the five cinematic posters.</p><p class="take">The images presented large, the text printed beside them.</p></div></div></div>
 <section id="posters">
 <div class="wrap">
 <div class="sh rv" style="--a:var(--pink)">
 <span class="lab">The exhibition</span>
-<h2>Five posters, every word printed</h2>
-<p>The images large and framed, their text extracted and set alongside. Tap any poster to magnify it — scroll or pinch to zoom, or step through its text blocks one by one.</p>
+<p>The images large and framed, their text extracted and set alongside. Tap any poster to magnify it. Scroll or pinch to zoom, or step through its text blocks one by one.</p>
 </div>
 <article class="poster pfull" id="p1" style="--a:#4be1f0"><div class="pnum" aria-hidden="true">01</div>
 <div class="pframe rv" data-p="1" style="--a:#4be1f0">
@@ -498,7 +510,7 @@ nav{transition:transform .28s ease}
 <span class="plab">Poster 01 · Cosmology / Mythology</span>
 <h3>The Living Egg &amp; The Four Operators</h3>
 <p class="pby">Inward is Forwards · Not a Pantheon</p>
-<p class="pintro">Two panels, one architecture: the map of the shell on the left, the cast of creation on the right. The Egg is not a place you look at — it is the place you are in. The Operators are not gods to be worshipped, but operators of creation, each with a unique purpose.</p>
+<p class="pintro">Two panels, one architecture: the map of the shell on the left, the cast of creation on the right. The Egg is not a place you look at. It is the place you are in. The Operators are not gods to be worshipped, but operators of creation, each with a unique purpose.</p>
 <div class="pcols">
 <div class="pcol"><h4>The Living Egg</h4>
 <div class="kv"><b>The Enclosure</b><span>A living boundary, not a void</span></div>
@@ -531,7 +543,7 @@ nav{transition:transform .28s ease}
 <span class="plab">Poster 02 · The cosmology, explained</span>
 <h3>One Egg, Four Operators, One Architecture</h3>
 <p class="pby">We are not outside the universe, but inside a living enclosure</p>
-<p class="pintro">The same cosmology, spelled out. A toroidal structure that turns direction into progress; four distinct forces, one architecture — not gods to be worshipped, but operators of creation, each with a unique purpose.</p>
+<p class="pintro">The same cosmology, spelled out. A toroidal structure that turns direction into progress; four distinct forces, one architecture. Not gods to be worshipped, but operators of creation, each with a unique purpose.</p>
 <div class="pcols">
 <div class="pcol"><h4>The Living Egg</h4>
 <div class="kv"><b>The Cosmic Egg</b><span>A living, self-contained universe with an intelligent membrane</span></div>
@@ -541,10 +553,10 @@ nav{transition:transform .28s ease}
 <div class="kv"><b>Time as Iteration</b><span>A sequence of states, repeating, evolving and refining existence</span></div>
 </div>
 <div class="pcol"><h4>The Four Operators</h4>
-<div class="kv"><b>NaUn — the Architect of Possibility</b><span>Creates the Blueprint · Sets the Parameters · Grants Permission</span></div>
-<div class="kv"><b>Ra-Shen — the Sun of Manifestation</b><span>Provides the Stage · Fuels Expansion · Illuminates Life</span></div>
-<div class="kv"><b>Thoth — the Teacher of Knowledge</b><span>Builds the Language · Records the Lore · Guides Understanding</span></div>
-<div class="kv"><b>EROS — the Bond of Connection</b><span>Unites All Things · Sustains Harmony · Ensures Continuity</span></div>
+<div class="kv"><b>NaUn, the Architect of Possibility</b><span>Creates the Blueprint · Sets the Parameters · Grants Permission</span></div>
+<div class="kv"><b>Ra-Shen, the Sun of Manifestation</b><span>Provides the Stage · Fuels Expansion · Illuminates Life</span></div>
+<div class="kv"><b>Thoth, the Teacher of Knowledge</b><span>Builds the Language · Records the Lore · Guides Understanding</span></div>
+<div class="kv"><b>EROS, the Bond of Connection</b><span>Unites All Things · Sustains Harmony · Ensures Continuity</span></div>
 </div>
 </div>
 <div class="plinks"><a href="https://meaning-unconfounded.github.io/The_Eros_Enclosure.html" target="_blank" rel="noopener">Read The Eros Enclosure</a> <a href="https://meaning-unconfounded.github.io/Gift_Of_Thoth.html" target="_blank" rel="noopener">Read Gift of Thoth</a></div>
@@ -591,14 +603,14 @@ nav{transition:transform .28s ease}
 <p class="pby">If you do not own it, you&rsquo;re not in it.</p>
 <p class="pintro">EROS is not simply a cryptocurrency project with books attached. It is an attempt to build an entirely new civilisation-scale ecosystem, using cryptocurrency, artificial intelligence, mythology, storytelling, economics, technology and community as interconnected mechanisms.</p>
 <div class="pgrid">
-<div class="pnl"><h4>The philosophy — Eros</h4><p>The primordial principle of cohesion: the force that binds, connects and creates. Not just romantic love — the fundamental glue of the universe: unity, collaboration, and the living egg. Together, we create more.</p></div>
-<div class="pnl"><h4>The financial engine — cryptocurrency</h4><p>EROS, EROS X and 33 EROS; token burning; cross-chain connectivity; hybrid NFTs; locking value in the ecosystem. Own it. Use it. Grow it.</p></div>
-<div class="pnl"><h4>The intelligence engine — EROS AI</h4><p>The mind of the universe, connecting knowledge, creativity and community: knowledge management, story development, personalised learning, decentralised creation. A smarter, more conscious future.</p></div>
-<div class="pnl"><h4>The educational engine — books &amp; fiction</h4><p>Stories educate. Fiction inspires. Epic book series, a television universe and interactive narratives explore the Eros philosophy through adventure, mystery and imagination. Learn. Imagine. Belong.</p></div>
+<div class="pnl"><h4>The philosophy: Eros</h4><p>The primordial principle of cohesion: the force that binds, connects and creates. Not just romantic love, but the fundamental glue of the universe: unity, collaboration, and the living egg. Together, we create more.</p></div>
+<div class="pnl"><h4>The financial engine: cryptocurrency</h4><p>EROS, EROS X and 33 EROS; token burning; cross-chain connectivity; hybrid NFTs; locking value in the ecosystem. Own it. Use it. Grow it.</p></div>
+<div class="pnl"><h4>The intelligence engine: EROS AI</h4><p>The mind of the universe, connecting knowledge, creativity and community: knowledge management, story development, personalised learning, decentralised creation. A smarter, more conscious future.</p></div>
+<div class="pnl"><h4>The educational engine: books &amp; fiction</h4><p>Stories educate. Fiction inspires. Epic book series, a television universe and interactive narratives explore the Eros philosophy through adventure, mystery and imagination. Learn. Imagine. Belong.</p></div>
 <div class="pnl"><h4>The community engine</h4><p>A fractal community of dreamers, creators and builders. Create content, build assets, grow together. A universe of creators.</p></div>
 <div class="pnl"><h4>The technological destination</h4><p>Telegram, X and YouTube inside; virtual and holographic worlds; interactive environments; 3D without headsets. Step into the future.</p></div>
-<div class="pnl"><h4>The bigger vision — a third option</h4><p>Not a dead rock following the sun, not a flat world — a connected, conscious universe where life, intelligence and collaboration evolve together. The Living Egg. The Eros Reality.</p></div>
-<div class="pnl"><h4>EROS — a new civilisation</h4><p>More than a cryptocurrency. More than a story. A movement and a new mythology for a new era, uniting technology, knowledge and community in a shared journey towards a higher, more connected reality.</p></div>
+<div class="pnl"><h4>The bigger vision: a third option</h4><p>Not a dead rock following the sun, not a flat world, but a connected, conscious universe where life, intelligence and collaboration evolve together. The Living Egg. The Eros Reality.</p></div>
+<div class="pnl"><h4>EROS: a new civilisation</h4><p>More than a cryptocurrency. More than a story. A movement and a new mythology for a new era, uniting technology, knowledge and community in a shared journey towards a higher, more connected reality.</p></div>
 </div>
 <div class="plinks"><a href="https://meaning-unconfounded.github.io/The_ErosVerse.html" target="_blank" rel="noopener">Read The ErosVerse</a> <a href="https://meaning-unconfounded.github.io/Eros_3D_Universe.html" target="_blank" rel="noopener">Read the 3D Universe</a></div>
 </div>
@@ -606,24 +618,24 @@ nav{transition:transform .28s ease}
 
 <article class="poster psplit" id="p5" style="--a:#e040fb"><div class="pnum" aria-hidden="true">05</div>
 <div class="pimgcol rv"><div class="pframe" data-p="5" style="--a:#e040fb">
-<div class="pimg"><img src="https://meaning-unconfounded.github.io/images/Eros_5.jpg" alt="EROS — The Living Universe" loading="lazy" decoding="async"><span class="psheen"></span></div>
+<div class="pimg"><img src="https://meaning-unconfounded.github.io/images/Eros_5.jpg" alt="EROS: The Living Universe" loading="lazy" decoding="async"><span class="psheen"></span></div>
 <div class="pcap"><span>Poster 05</span><span>Tap to magnify</span></div>
 </div></div>
 <div class="ptxt rv">
 <span class="plab">Poster 05 · The living universe</span>
-<h3>EROS — The Living Universe</h3>
+<h3>EROS: The Living Universe</h3>
 <p class="pby">Connect · Create · Transcend</p>
-<p class="pintro">The master poster: the whole ecosystem on one sheet. A new civilisation through connection — a living universe where knowledge, value and people unite. If you do not own it, you&rsquo;re not in it.</p>
+<p class="pintro">The master poster: the whole ecosystem on one sheet. A new civilisation through connection: a living universe where knowledge, value and people unite. If you do not own it, you&rsquo;re not in it.</p>
 <div class="pgrid">
-<div class="pnl"><h4>The philosophy: the power of Eros</h4><p>The primordial force of bonding, cohesion and unity — the glue of existence that combines, connects and creates something greater. It explains the living egg, time, gravity and the emergence of life, intelligence and civilisation. Connection creates possibility.</p></div>
-<div class="pnl"><h4>The financial engine: cryptocurrency</h4><p>The gateway to this new era. EROS, EROS X and 33 EROS — transaction-based token burning, hybrid NFTs, cross-chain connectivity, locking value into the ecosystem, community-driven growth. A fairer, more open financial future.</p></div>
+<div class="pnl"><h4>The philosophy: the power of Eros</h4><p>The primordial force of bonding, cohesion and unity, the glue of existence that combines, connects and creates something greater. It explains the living egg, time, gravity and the emergence of life, intelligence and civilisation. Connection creates possibility.</p></div>
+<div class="pnl"><h4>The financial engine: cryptocurrency</h4><p>The gateway to this new era. EROS, EROS X and 33 EROS: transaction-based token burning, hybrid NFTs, cross-chain connectivity, locking value into the ecosystem, community-driven growth. A fairer, more open financial future.</p></div>
 <div class="pnl"><h4>The intelligence engine: EROS AI</h4><p>The mind that connects the universe: guide learning and creation, manage knowledge, support community growth, power new experiences, assist in building the EROS reality. Smarter together.</p></div>
 <div class="pnl"><h4>The educational engine: books, fiction &amp; TV</h4><p>Stories open minds. Books, films and immersive experiences teach the philosophy, explore possibilities, inspire participation and build a shared mythology. Learn. Imagine. Belong.</p></div>
 <div class="pnl"><h4>The community engine: a fractal universe</h4><p>A community, not a corporation. Together: stories and worlds, art, music and media, digital assets and NFTs, decentralised platforms, a self-sustaining creative economy. Many minds. One universe.</p></div>
 <div class="pnl"><h4>The technological destination: an EROS reality</h4><p>Telegram for communication, X for public discourse, YouTube for entertainment, virtual worlds in 3D and holographic, interactive spaces with no headset needed, decentralised applications. Step into a living, interactive universe.</p></div>
-<div class="pnl"><h4>The third option: a new understanding</h4><p>We don&rsquo;t have to be a dead rock following the sun. We don&rsquo;t have to be on a flat Earth. We have a third option — a living, interconnected universe where consciousness, energy and matter are one. See beyond. Discover more.</p></div>
+<div class="pnl"><h4>The third option: a new understanding</h4><p>We don&rsquo;t have to be a dead rock following the sun. We don&rsquo;t have to be on a flat Earth. We have a third option: a living, interconnected universe where consciousness, energy and matter are one. See beyond. Discover more.</p></div>
 <div class="pnl"><h4>The EROS ecosystem: a complete universe</h4><p>Cryptocurrency and finance, AI and knowledge, books and entertainment, community and creation, virtual and holographic worlds, education and enlightenment, a new spiritual paradigm. One ecosystem. Infinite possibilities.</p></div>
-<div class="pnl"><h4>The bigger picture: a new religion for a new era</h4><p>A movement — a new religion for the digital age. A philosophy of connection, a community of creators, and a vision of unity that transcends borders, cultures and time. The dawn of a unified civilisation, built on the power of Eros. Together, we build a better tomorrow.</p></div>
+<div class="pnl"><h4>The bigger picture: a new religion for a new era</h4><p>A movement, a new religion for the digital age. A philosophy of connection, a community of creators, and a vision of unity that transcends borders, cultures and time. The dawn of a unified civilisation, built on the power of Eros. Together, we build a better tomorrow.</p></div>
 </div>
 <div class="plinks"><a href="https://meaning-unconfounded.github.io/The_Eros_Corpus.html" target="_blank" rel="noopener">Read The Eros Corpus</a> <a href="https://meaning-unconfounded.github.io/The_Front_Door.html" target="_blank" rel="noopener">Enter at The Front Door</a></div>
 </div>
@@ -631,7 +643,6 @@ nav{transition:transform .28s ease}
 </div>
 </section>
 
-<div class="beat" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 22H470l14-12 14 28 16-38 16 30 12-8H1200" fill="none" stroke="url(#bg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="beat" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 22H470l14-12 14 28 16-38 16 30 12-8H1200" fill="none" stroke="url(#bg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <section id="books">
 <div class="wrap">
@@ -891,108 +902,79 @@ function buildOrder(){
 var ORDER=buildOrder();
 var Q=ORDER.map(function(i){return BASE+FILMS[i][0]+'.mp4'});
 var hero=$('#top'),vids=$$('.hv'),hud=$('#hud'),stat=$('#stat');
-var cur=0,idx=0,bad={},isOpen=false,muted=true,yt=false,fading=false,advanceTimer=null;
+var cur=0,idx=0,bad={},isOpen=false,muted=false,libraryPlayerActive=false,fading=false,advanceTimer=null;
+var heroVisible=true,pageVisible=!document.hidden,userPaused=false;
 var VOL=.32;
+var snd=$('#snd');
 var saver=navigator.connection&&navigator.connection.saveData;
 function setVol(v,l){try{v.volume=Math.max(0,Math.min(1,l))}catch(e){}}
 function rampVol(v,from,to,ms){var st=performance.now();(function step(t){var p=Math.min(1,(t-st)/ms);setVol(v,from+(to-from)*p);if(p<1)requestAnimationFrame(step)})(st)}
 function clearAdvance(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}}
+function canPlayHero(){return isOpen&&heroVisible&&pageVisible&&!libraryPlayerActive&&!userPaused}
+function updateSoundButton(){if(!snd)return;snd.textContent=muted?'Enable sound':'Sound on';snd.setAttribute('aria-pressed',String(!muted));snd.hidden=false}
+function applyAudio(){vids.forEach(function(v){v.muted=muted;setVol(v,muted?0:VOL)});updateSoundButton()}
+function tryHeroPlay(){if(!canPlayHero())return;var v=vids[cur];v.muted=muted;setVol(v,muted?0:VOL);var p=v.play();if(p&&p.then)p.then(function(){if(canPlayHero())armAdvance(v)}).catch(function(){
+  /* Audible autoplay may be blocked by the browser. Keep the picture moving silently
+     until the visitor explicitly enables sound or makes an accepted gesture. */
+  muted=true;applyAudio();v.muted=true;setVol(v,0);v.play().then(function(){if(canPlayHero())armAdvance(v)}).catch(function(){});
+});else armAdvance(v)}
 function nxt(i){for(var k=1;k<=Q.length;k++){var j=(i+k)%Q.length;if(!bad[j])return j}return -1}
 function prep(l,i){var v=vids[l];v.dataset.i=i;if(v.src!==Q[i]){v.src=Q[i];v.load()}}
 function status(){var F=FILMS[ORDER[idx]]||FILMS[0];stat.textContent='Film '+(idx+1)+' / '+Q.length+' · '+F[1]}
 var npEl=$('#nowp'),npN=$('#npn'),npT=$('#npt'),swEl=$('.sweep'),npTm=0;
 function cine(){if(!npEl)return;var F=FILMS[ORDER[idx]]||FILMS[0];npN.textContent='Film '+('0'+(idx+1)).slice(-2)+' / '+Q.length;npT.textContent=F[1];npEl.classList.add('show');if(swEl){swEl.classList.remove('go');void swEl.offsetWidth;swEl.classList.add('go')}clearTimeout(npTm);npTm=setTimeout(function(){npEl.classList.remove('show')},5200)}
-
 function armAdvance(v){
-  clearAdvance();
+  clearAdvance();if(!canPlayHero()||v!==vids[cur])return;
   var armed=true;
-  var go=function(){if(!armed||fading)return;armed=false;clearAdvance();swap()};
+  var go=function(){if(!armed||fading||!canPlayHero())return;armed=false;clearAdvance();swap()};
   v.addEventListener('ended',go,{once:true});
   var onTime=function(){if(v.duration&&isFinite(v.duration)&&v.currentTime>=v.duration-0.4){v.removeEventListener('timeupdate',onTime);go()}};
   v.addEventListener('timeupdate',onTime);
-  if(v.duration&&isFinite(v.duration)&&v.duration>1){
-    advanceTimer=setTimeout(go,(v.duration-v.currentTime+0.45)*1000);
-  } else {
-    advanceTimer=setTimeout(function(){if(v.duration&&isFinite(v.duration))advanceTimer=setTimeout(go,(v.duration-v.currentTime+0.45)*1000)},2500);
-  }
+  if(v.duration&&isFinite(v.duration)&&v.duration>1)advanceTimer=setTimeout(go,(v.duration-v.currentTime+0.45)*1000);
 }
-
 function swap(){
-  if(fading)return;
+  if(fading||!canPlayHero())return;
   fading=true;clearAdvance();
   var nextIdx=nxt(idx);if(nextIdx<0){fading=false;return}
-  var n=1-cur,v=vids[n];
-  prep(n,nextIdx);
-  try{v.currentTime=0}catch(e){}
-  v.muted=muted;setVol(v,0);
-  /* Start incoming slightly soft so the settle feels intentional */
-  v.classList.remove('on','out','live');
+  var n=1-cur,v=vids[n];prep(n,nextIdx);try{v.currentTime=0}catch(e){}
+  v.muted=muted;setVol(v,muted?0:0);v.classList.remove('on','out','live');
   var done=false;
   var go=function(){if(done)return;done=true;var p=v.play();if(p&&p.then)p.then(ok,no);else ok()};
   var ok=function(){
-    var o=vids[cur];
-    /* Magenta flash + light sweep */
-    var fl=$('#flash'), sw=$('#sweep');
+    if(!canPlayHero()){try{v.pause()}catch(e){}fading=false;return}
+    var o=vids[cur],fl=$('#flash'),sw=$('#sweep');
     if(fl){fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}
     if(sw){sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go')}
-    /* Outgoing blurs + scales away; incoming sharpens in */
-    o.classList.remove('on','live');o.classList.add('out');
-    v.classList.remove('out');v.classList.add('on','live');
-    if(!muted){rampVol(o,VOL,0,1700);rampVol(v,0,VOL,1700)}else{setVol(o,0);setVol(v,0)}
-    setTimeout(function(){
-      try{o.pause()}catch(e){}
-      o.classList.remove('out','live');
-      cur=n;idx=nextIdx;fading=false;status();cine();
-      var j=nxt(idx);if(j>-1)prep(1-cur,j);
-      armAdvance(v);
-    },2100);
+    o.classList.remove('on','live');o.classList.add('out');v.classList.remove('out');v.classList.add('on','live');
+    if(!muted){rampVol(o,VOL,0,1500);rampVol(v,0,VOL,1500)}else{setVol(o,0);setVol(v,0)}
+    setTimeout(function(){try{o.pause()}catch(e){}o.classList.remove('out','live');cur=n;idx=nextIdx;fading=false;status();cine();if(!canPlayHero()){v.pause();return}var j=nxt(idx);if(j>-1)prep(1-cur,j);armAdvance(v)},1700);
   };
-  var no=function(){fading=false;bad[+v.dataset.i]=1;var j=nxt(+v.dataset.i);if(j>-1&&j!==+v.dataset.i){prep(n,j);setTimeout(swap,700)}};
-  if(v.readyState>=2)go();
-  else{var w=function(){v.removeEventListener('canplay',w);go()};v.addEventListener('canplay',w);setTimeout(function(){if(!done)go()},2200)}
+  var no=function(){fading=false;bad[+v.dataset.i]=1;var j=nxt(+v.dataset.i);if(j>-1){prep(n,j);setTimeout(function(){if(canPlayHero())swap()},700)}};
+  if(v.readyState>=2)go();else{var w=function(){v.removeEventListener('canplay',w);go()};v.addEventListener('canplay',w,{once:true});setTimeout(function(){if(!done&&canPlayHero())go()},3000)}
 }
-
 vids.forEach(function(v,k){
-  v.muted=true;setVol(v,0);
-  v.addEventListener('error',function(){bad[+v.dataset.i]=1;if(k===cur&&isOpen&&!fading)swap();else if(k!==cur){var j=nxt(+v.dataset.i);if(j>-1)prep(k,j)}});
+  v.muted=muted;setVol(v,muted?0:VOL);
+  v.addEventListener('error',function(){bad[+v.dataset.i]=1;if(k===cur&&canPlayHero()&&!fading)swap();else if(k!==cur){var j=nxt(+v.dataset.i);if(j>-1)prep(k,j)}});
   v.addEventListener('loadeddata',function(){if(k===cur)v.classList.add('on')});
 });
-
 function boot(){
-  isOpen=true;hero.classList.add('is-open');document.body.classList.add('film-on');
-  if(hud)hud.hidden=false;hero.style.setProperty('--lens','150%');
-  prep(0,0);if(!saver)setTimeout(function(){prep(1,1)},2000);
-  vids[0].classList.add('on','live');cine();status();
-  var p=vids[0].play();
-  if(p&&p.then)p.then(function(){armAdvance(vids[0])}).catch(function(){
-    var go=function(){vids[0].play().then(function(){armAdvance(vids[0])}).catch(function(){})};
-    addEventListener('pointerdown',go,{once:true});
-    addEventListener('touchstart',go,{once:true,passive:true});
-  });
-  else armAdvance(vids[0]);
+  isOpen=true;hero.classList.add('is-open');document.body.classList.add('film-on');if(hud)hud.hidden=false;hero.style.setProperty('--lens','150%');
+  prep(0,0);if(!saver)setTimeout(function(){if(heroVisible&&pageVisible)prep(1,1)},2000);
+  vids[0].classList.add('on','live');cine();status();updateSoundButton();tryHeroPlay();
 }
 boot();
-
-/* Hover / pointer enter → play + sound. Scroll away already pauses. */
-function onHeroEnter(){
-  if(muted){muted=false;vids.forEach(function(v){v.muted=false});setVol(vids[cur],VOL)}
-  vids[cur].play().catch(function(){});
-}
-hero.addEventListener('pointerenter',onHeroEnter,{passive:true});
-hero.addEventListener('mouseenter',onHeroEnter,{passive:true});
-
-['pointerdown','touchstart','keydown'].forEach(function(ev){
-  addEventListener(ev,function once(){if(vids[cur].paused&&!yt)vids[cur].play().catch(function(){});removeEventListener(ev,once)},{once:true,passive:true});
-});
-
+function enableSound(){muted=false;applyAudio();if(canPlayHero()){vids[cur].muted=false;setVol(vids[cur],VOL);var p=vids[cur].play();if(p&&p.catch)p.catch(function(){muted=true;applyAudio()})}}
+if(snd)snd.addEventListener('click',function(){if(muted)enableSound();else{muted=true;applyAudio()}});
+/* A wheel/touch gesture over the visible hero is an opportunity to request audible playback.
+   Browser policy may still require the explicit sound button on some devices. */
+function gestureSound(){if(!heroVisible||libraryPlayerActive)return;if(muted)enableSound()}
+hero.addEventListener('pointerenter',gestureSound,{passive:true});
+hero.addEventListener('wheel',gestureSound,{passive:true});
+hero.addEventListener('touchstart',gestureSound,{passive:true});
+addEventListener('visibilitychange',function(){pageVisible=!document.hidden;if(!pageVisible){clearAdvance();vids.forEach(function(v){v.pause()})}else tryHeroPlay()});
 if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!isOpen||yt)return;
-    var v=vids[cur];
-    if(e.isIntersecting)v.play().catch(function(){});
-    else v.pause();
-  })},{threshold:.05}).observe(hero);
-}
+  new IntersectionObserver(function(es){es.forEach(function(e){heroVisible=e.isIntersecting&&e.intersectionRatio>=.22;if(!heroVisible){clearAdvance();vids.forEach(function(v){v.pause()})}else tryHeroPlay()})},{threshold:[0,.22,.5]}).observe(hero);
+}else{addEventListener('scroll',function(){var r=hero.getBoundingClientRect();heroVisible=r.bottom>innerHeight*.22&&r.top<innerHeight*.78;if(!heroVisible){clearAdvance();vids.forEach(function(v){v.pause()})}else tryHeroPlay()},{passive:true})}
 
 /* library: open every full summary */
 $$('.openall').forEach(function(all){all.addEventListener('click',function(){var ds=$$('.book details,.deepd'),open=ds.some(function(d){return!d.open});ds.forEach(function(d){d.open=open});all.querySelectorAll('b').length?all.querySelector('b').textContent=open?'Close it all':'Read it all':all.textContent=open?'Close every full summary':'Open every full summary'})});
@@ -1030,11 +1012,11 @@ $$('.pframe').forEach(function(f){
 
 /* ============ lightbox: pan, zoom, pinch, blocks ============ */
 var IMGS=['https://meaning-unconfounded.github.io/images/Eros_1.jpg', 'https://meaning-unconfounded.github.io/images/Eros_2.jpg', 'https://meaning-unconfounded.github.io/images/Eros_3.jpg', 'https://meaning-unconfounded.github.io/images/Eros_4.jpg', 'https://meaning-unconfounded.github.io/images/Eros_5.jpg'];
-var TITLES=["Poster 01 — The Living Egg & The Four Operators",
-"Poster 02 — One Egg, Four Operators, One Architecture",
-"Poster 03 — The Iteration Cycle & the Four Doors",
-"Poster 04 — One Universe · One Connection · Infinite Possibilities",
-"Poster 05 — EROS — The Living Universe"];
+var TITLES=["Poster 01 · The Living Egg & The Four Operators",
+"Poster 02 · One Egg, Four Operators, One Architecture",
+"Poster 03 · The Iteration Cycle & the Four Doors",
+"Poster 04 · One Universe · One Connection · Infinite Possibilities",
+"Poster 05 · EROS: The Living Universe"];
 var BLOCKS=[
       [[0, 0, 0.5, 0.52], [0, 0.52, 0.5, 0.48], [0.5, 0, 0.5, 0.52], [0.5, 0.52, 0.5, 0.48]],
       [[0, 0, 0.5, 0.52], [0, 0.52, 0.5, 0.48], [0.5, 0, 0.5, 0.52], [0.5, 0.52, 0.5, 0.48]],
@@ -1113,15 +1095,15 @@ lbx.addEventListener('pointerdown',function(){var h=$('#lhint');if(h)h.style.opa
 var prog=document.createElement('div');prog.className='progress';document.body.appendChild(prog);
 addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'},{passive:true});
 var VB='https://meaning-unconfounded.github.io/';
-function restoreCard(f){var v=f.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}var x=f.querySelector('.vfail');if(x)x.remove();f.classList.remove('live')}
-function stopCards(){$$('.vf.live').forEach(restoreCard)}
+function restoreCard(f,suppressResume){var v=f.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}var x=f.querySelector('.vfail');if(x)x.remove();f.classList.remove('live');libraryPlayerActive=false;if(!suppressResume&&canPlayHero())tryHeroPlay()}
+function stopCards(suppressResume){$$('.vf.live').forEach(function(f){restoreCard(f,!!suppressResume)})}
 document.addEventListener('click',function(e){
  var x=e.target.closest('.vx');if(x){restoreCard(x.closest('.vf'));return}
  var b=e.target.closest('.vplay');if(!b)return;var f=b.closest('.vf'),p=f.dataset.src;
- stopCards();yt=true;vids.forEach(function(v){v.pause()});stopCards();var fr=document.querySelector('#yt iframe');if(fr){try{fr.src=fr.src.replace('autoplay=1','autoplay=0')}catch(e){}}
- var v=document.createElement('video');v.controls=true;v.setAttribute('playsinline','');v.preload='auto';v.src=VB+encodeURI(p);
- v.addEventListener('error',function(){if(!f.querySelector('.vfail'))f.insertAdjacentHTML('beforeend','<a class="vfail" href="'+VB+encodeURI(p)+'" target="_blank" rel="noopener">Could not play here. Open the video in a new tab</a>')});
- f.appendChild(v);f.classList.add('live');document.querySelectorAll('video.cine, .cine-wrap video').forEach(function(cv){try{cv.pause()}catch(e){}});var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+ stopCards(true);libraryPlayerActive=true;clearAdvance();vids.forEach(function(v){v.pause()});var fr=document.querySelector('#yt iframe');if(fr){try{fr.src=fr.src.replace('autoplay=1','autoplay=0')}catch(e){}}
+ var v=document.createElement('video');v.controls=true;v.setAttribute('playsinline','');v.preload='auto';v.src=/^https?:\/\//i.test(p)?p:VB+encodeURI(p);
+ v.addEventListener('error',function(){if(!f.querySelector('.vfail'))f.insertAdjacentHTML('beforeend','<a class="vfail" href="'+(/^https?:\/\//i.test(p)?p:VB+encodeURI(p))+'" target="_blank" rel="noopener">Could not play here. Open the video in a new tab</a>')});
+ f.appendChild(v);f.classList.add('live');document.querySelectorAll('video.cine, .cine-wrap video').forEach(function(cv){try{cv.pause()}catch(e){}});v.addEventListener('ended',function(){restoreCard(f)});var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
  setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'center'})},80)});
 
 /* images that fail to load should not leave empty frames */
@@ -1129,7 +1111,7 @@ $$('figure img').forEach(function(im){im.addEventListener('error',function(){var
 
 /* Upgrade: feature player exclusivity */
 document.querySelectorAll('.cine-wrap video, video.cine-feature').forEach(function(cv){
-  cv.addEventListener('play', function(){ if(typeof stopCards==='function') stopCards(); if(typeof vids!=='undefined') vids.forEach(function(v){try{v.pause()}catch(e){}}); });
+  cv.addEventListener('play', function(){ if(typeof stopCards==='function') stopCards(); if(typeof vids!=='undefined'){clearAdvance();vids.forEach(function(v){try{v.pause()}catch(e){}})} });
 });
 
 })();
