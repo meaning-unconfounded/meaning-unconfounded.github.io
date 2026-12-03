@@ -274,6 +274,122 @@ body.film-on .float{opacity:0!important;pointer-events:none!important}
   margin:22px auto 32px;
   max-width:960px;
 }
+/* ═══ Second cinema-band (Narrative-style, Exhibition palette) ═══ */
+.cinema-band{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:100vw;margin:2.2rem calc(50% - 50vw);
+  /* Keep full 16:9 frame visible (no side crop on mobile) */
+  aspect-ratio:16/9;
+  max-height:min(72vh,72svh);
+  min-height:0;
+  display:grid;align-items:end;
+  background:#06020f;color:#f7f1fe;
+  --accent-color:#ff5ad9;--accent-glow:rgba(255,90,217,.42);
+  transform:translateZ(0);
+}
+.cinema-band.accent-pulse{
+  --accent-color:#ff5ad9;--accent-glow:rgba(255,90,217,.42);
+}
+.cinema-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;object-position:center center;
+  background:#06020f;z-index:-3;opacity:0;
+  transition:opacity 1.45s ease;
+  will-change:opacity;transform:translateZ(0);
+}
+.cinema-va{opacity:1}
+.cinema-band .cinema-va.is-active,
+.cinema-band .cinema-vb.is-active{opacity:1}
+.cinema-shade{
+  position:absolute;inset:0;z-index:-2;pointer-events:none;
+  transition:background .8s ease;
+  background:
+    linear-gradient(90deg,rgba(6,2,15,.82) 0%,rgba(6,2,15,.35) 55%,rgba(6,2,15,.12) 100%),
+    linear-gradient(0deg,rgba(6,2,15,.94) 0%,rgba(6,2,15,.30) 42%,rgba(6,2,15,.05) 72%,rgba(6,2,15,.25) 100%);
+}
+.cinema-band:not(.is-playing) .cinema-shade{
+  background:
+    linear-gradient(0deg,rgba(6,2,15,.35) 0%,rgba(6,2,15,.12) 50%,rgba(6,2,15,.2) 100%);
+}
+.cinema-band.is-playing .cinema-shade{
+  background:
+    linear-gradient(0deg,rgba(6,2,15,.25) 0%,rgba(6,2,15,.05) 45%,rgba(6,2,15,.18) 100%);
+}
+.cinema-grain{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+.cinema-top{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  display:flex;justify-content:space-between;gap:12px;
+  padding:16px clamp(16px,4vw,36px);
+  font:700 11px/1.2 var(--b);letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(247,241,254,.72);
+}
+.cinema-top span:last-child{color:var(--accent-color);opacity:.9}
+.cinema-copy{
+  position:relative;z-index:2;
+  padding:0 clamp(18px,4vw,48px) clamp(56px,8vw,88px);
+  max-width:38rem;
+}
+.cinema-kicker{
+  margin:0 0 10px;font:700 13px/1.3 var(--b);
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent-color);
+}
+.cinema-kicker::before{content:"";display:inline-block;width:28px;height:2px;margin-right:10px;vertical-align:middle;background:var(--accent-color)}
+.cinema-band .cinema-title{
+  margin:0 0 12px;font:800 clamp(32px,8vw,56px)/1.05 var(--d);
+  letter-spacing:-.02em;color:#fff;
+  text-shadow:0 8px 40px rgba(0,0,0,.45);
+}
+.cinema-sub{
+  margin:0;font:500 clamp(16px,2.2vw,19px)/1.45 var(--b);
+  color:rgba(247,241,254,.82);max-width:28em;
+}
+.cinema-vol{
+  position:absolute;right:max(14px,env(safe-area-inset-right));
+  bottom:max(14px,env(safe-area-inset-bottom));z-index:4;
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  color:#fff;background:rgba(6,2,15,.62);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  -webkit-tap-highlight-color:transparent;
+}
+.cinema-vol:hover{border-color:var(--accent-color)}
+.cinema-vol .vb-off{display:none}
+.cinema-vol.is-muted .vb-on{display:none}
+.cinema-vol.is-muted .vb-off{display:inline}
+.cinema-footer{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:12px clamp(16px,4vw,36px) 14px;
+  padding-right:70px;
+  font:700 11px/1.2 var(--b);letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(247,241,254,.65);
+  background:linear-gradient(0deg,rgba(6,2,15,.7),transparent);
+}
+.cinema-footer span:last-child{color:var(--accent-color);letter-spacing:.1em}
+.cinema-print{display:none}
+@media(max-width:700px){
+  .cinema-band{
+    aspect-ratio:16/9;
+    max-height:none;
+    width:100vw;
+    margin:1.6rem calc(50% - 50vw);
+  }
+  .cinema-band .cinema-title{font-size:clamp(28px,9vw,44px)}
+  .cinema-top{display:none}
+  .cinema-footer{font-size:10px;letter-spacing:.1em}
+}
+@media(max-width:480px){
+  .cinema-band{
+    aspect-ratio:16/9;
+    max-height:none;
+  }
+  .cinema-band .cinema-title{font-size:clamp(24px,8vw,36px)}
+}
+
 @media(max-width:640px){
   .vf .vplay{width:60px;height:60px}
   .hero{padding-bottom:max(72px,env(safe-area-inset-bottom))}
@@ -643,6 +759,25 @@ nav{transition:transform .28s ease}
 </div>
 </section>
 
+<!-- ===== Second cinema-band · Animation sequence (Narrative-style) ===== -->
+<section class="cinema-band accent-pulse"
+         id="cinemaAnim"
+         aria-label="EROS animation film loop"
+         data-cinema="anim"
+         data-queue="Eros_Animation_3.mp4|Eros_Animation_1.mp4|Eros_Animation_2.mp4|Eros_Animation_4.mp4|Eros_Animation_5.mp4">
+  <video class="cinema-video cinema-va" playsinline muted preload="none" aria-hidden="true"></video>
+  <video class="cinema-video cinema-vb" playsinline muted preload="none" aria-hidden="true"></video>
+  <div class="cinema-shade" aria-hidden="true"></div>
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <button type="button" class="cinema-vol is-muted" aria-label="Turn sound on" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" fill="currentColor" stroke="none"></path>
+      <path class="vb-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path>
+      <path class="vb-off" d="M16 9.5l5 5M21 9.5l-5 5"></path>
+    </svg>
+  </button>
+</section>
+
 <div class="beat" aria-hidden="true"><svg viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0 22H470l14-12 14 28 16-38 16 30 12-8H1200" fill="none" stroke="url(#bg1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <section id="books">
 <div class="wrap">
@@ -859,7 +994,6 @@ var FILMS=[
   ['titanxbridge3','TitanX Bridge III','TB'],
   ['migrate1','Migration I','MIG'],
   ['migrate2','Migration II','MIG'],
-  ['movie_change','The Movie Is Coming','ONE'],
   ['eros_titanx_pulsechain','EROS · TitanX · PulseChain','ONE'],
   ['transform_eros','Rock to River','ONE'],
   ['withYouEros1','With You EROS I','WY'],
@@ -1111,8 +1245,284 @@ $$('figure img').forEach(function(im){im.addEventListener('error',function(){var
 
 /* Upgrade: feature player exclusivity */
 document.querySelectorAll('.cine-wrap video, video.cine-feature').forEach(function(cv){
-  cv.addEventListener('play', function(){ if(typeof stopCards==='function') stopCards(); if(typeof vids!=='undefined'){clearAdvance();vids.forEach(function(v){try{v.pause()}catch(e){}})} });
+  cv.addEventListener('play', function(){
+    if(typeof stopCards==='function') stopCards();
+    if(typeof vids!=='undefined'){clearAdvance();vids.forEach(function(v){try{v.pause()}catch(e){}})}
+    if(window.__bandPause) window.__bandPause();
+  });
 });
+
+/* ===== Cinema-band engine (Narrative-style) for #cinemaAnim ===== */
+(function(){
+  var root = document.getElementById('cinemaAnim');
+  if(!root) return;
+  var BASE = 'https://meaning-unconfounded.github.io/images/';
+  var queueAttr = root.getAttribute('data-queue') || '';
+  var files = queueAttr.split('|').map(function(s){return s.trim()}).filter(Boolean);
+  if(!files.length) return;
+
+  var va = root.querySelector('.cinema-va');
+  var vb = root.querySelector('.cinema-vb');
+  if(!va || !vb) return;
+  var layers = [va, vb];
+  var volBtn = root.querySelector('.cinema-vol');
+
+  // Shared sound preference (same idea as Narrative's window.__erosSoundPref)
+  var pref = window.__erosSoundPref;
+  if(!pref || typeof pref !== 'object') pref = window.__erosSoundPref = { muted: true };
+  if(typeof pref.muted !== 'boolean') pref.muted = true;
+
+  var st = {
+    layers: layers,
+    files: files,
+    current: 0,
+    index: 0,
+    active: false,
+    visible: false,
+    switching: false,
+    preparedIndex: null,
+    failed: {},
+    transitionTimer: null
+  };
+  var VOL = 0.36;
+  var FADE_MS = 1450;
+
+  function setSource(video, idx){
+    var src = BASE + st.files[idx];
+    if(video.dataset.erosSource === src) return;
+    video.dataset.erosSource = src;
+    video.dataset.erosClipIndex = String(idx);
+    video.src = src;
+    video.load();
+  }
+  function setOpacity(video, value){
+    video.style.opacity = String(value);
+  }
+  function nxt(i){
+    for(var k=1;k<=st.files.length;k++){
+      var j = (i+k) % st.files.length;
+      if(!st.failed[j]) return j;
+    }
+    return -1;
+  }
+  function prepareNext(){
+    var ni = nxt(st.index);
+    if(ni < 0) return;
+    var inc = st.layers[1 - st.current];
+    if(st.preparedIndex === ni && inc.dataset.erosSource) return;
+    setSource(inc, ni);
+    st.preparedIndex = ni;
+  }
+  function pauseHero(){
+    if(typeof clearAdvance === 'function') clearAdvance();
+    if(typeof vids !== 'undefined'){
+      vids.forEach(function(v){ try{ v.pause(); }catch(e){} });
+    }
+  }
+  function updateVolBtn(){
+    if(!volBtn) return;
+    volBtn.classList.toggle('is-muted', pref.muted);
+    volBtn.setAttribute('aria-pressed', String(!pref.muted));
+    volBtn.setAttribute('aria-label', pref.muted ? 'Turn sound on' : 'Turn sound off');
+  }
+  function syncMute(){
+    st.layers.forEach(function(v, i){
+      var isCur = (i === st.current);
+      // Only the active, visible, current layer may be audible
+      v.muted = pref.muted || !st.active || !isCur;
+      try{ v.volume = VOL; }catch(e){}
+    });
+    updateVolBtn();
+  }
+  function startCurrent(){
+    if(!st.active || !st.visible) return;
+    var cur = st.layers[st.current];
+    cur.muted = pref.muted;
+    try{ cur.volume = VOL; }catch(e){}
+    var p = cur.play();
+    if(p && p.catch){
+      p.catch(function(){
+        // Browser blocked audible autoplay — keep picture, stay muted until gesture
+        pref.muted = true;
+        syncMute();
+        cur.muted = true;
+        cur.play().catch(function(){});
+      });
+    }
+    cur.classList.add('is-active');
+    setOpacity(cur, 1);
+    prepareNext();
+  }
+  function finishTransition(out, inc, ni){
+    if(!st.switching) return;
+    if(st.transitionTimer){ clearTimeout(st.transitionTimer); st.transitionTimer = null; }
+    try{ out.pause(); out.currentTime = 0; }catch(e){}
+    out.muted = true;
+    setOpacity(out, 0); setOpacity(inc, 1);
+    out.classList.remove('is-active');
+    inc.classList.add('is-active');
+    inc.muted = pref.muted;
+    try{ inc.volume = VOL; }catch(e){}
+    st.current = 1 - st.current;
+    st.index = ni;
+    st.preparedIndex = null;
+    st.switching = false;
+    syncMute();
+    prepareNext();
+  }
+  function switchClip(){
+    if(st.switching || !st.active || !st.visible) return;
+    var ni = nxt(st.index);
+    if(ni < 0) return;
+    st.switching = true;
+    var out = st.layers[st.current];
+    var inc = st.layers[1 - st.current];
+    setSource(inc, ni);
+    try{ inc.currentTime = 0; }catch(e){}
+    inc.muted = true;
+    setOpacity(inc, 0);
+    var go = function(){
+      var p = inc.play();
+      var run = function(){
+        setOpacity(out, 0);
+        setOpacity(inc, 1);
+        st.transitionTimer = setTimeout(function(){
+          finishTransition(out, inc, ni);
+        }, FADE_MS);
+      };
+      if(p && p.then) p.then(run, function(){
+        st.failed[ni] = true;
+        st.switching = false;
+        switchClip();
+      });
+      else run();
+    };
+    if(inc.readyState >= 2) go();
+    else {
+      var onReady = function(){ inc.removeEventListener('canplay', onReady); go(); };
+      inc.addEventListener('canplay', onReady);
+      setTimeout(function(){ if(st.switching) go(); }, 2500);
+    }
+  }
+  function onEnded(){
+    if(st.active && st.visible) switchClip();
+  }
+  layers.forEach(function(v){
+    v.addEventListener('ended', function(){
+      if(v === st.layers[st.current]) onEnded();
+    });
+    v.addEventListener('error', function(){
+      var idx = +v.dataset.erosClipIndex;
+      if(!isNaN(idx)) st.failed[idx] = true;
+      if(v === st.layers[st.current] && st.active && st.visible && !st.switching) switchClip();
+    });
+  });
+
+  function activate(){
+    if(st.active) return;
+    st.active = true;
+    root.classList.add('is-playing');
+    pauseHero();
+    if(typeof stopCards === 'function') stopCards(true);
+    setSource(st.layers[st.current], st.index);
+    setOpacity(st.layers[st.current], 1);
+    st.layers[st.current].classList.add('is-active');
+    syncMute();
+    startCurrent();
+  }
+  function deactivate(){
+    st.active = false;
+    root.classList.remove('is-playing');
+    if(st.transitionTimer){ clearTimeout(st.transitionTimer); st.transitionTimer = null; }
+    st.switching = false;
+    layers.forEach(function(v){
+      try{ v.pause(); }catch(e){}
+      v.muted = true;
+    });
+    if(typeof tryHeroPlay === 'function') tryHeroPlay();
+  }
+
+  window.__bandPause = function(){ if(st.active) deactivate(); };
+
+  function tryUnmute(){
+    if(!pref.muted) return;
+    pref.muted = false;
+    syncMute();
+    if(st.active){
+      var cur = st.layers[st.current];
+      cur.muted = false;
+      try{ cur.volume = VOL; }catch(e){}
+      cur.play().catch(function(){
+        // still blocked
+        pref.muted = true;
+        syncMute();
+      });
+    }
+  }
+
+  if(volBtn){
+    volBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      pref.muted = !pref.muted;
+      syncMute();
+      if(!pref.muted && st.active){
+        var cur = st.layers[st.current];
+        cur.muted = false;
+        try{ cur.volume = VOL; }catch(e){}
+        cur.play().catch(function(){});
+      }
+    });
+  }
+
+  // Pointer / wheel over the band counts as a gesture to unlock sound (desktop)
+  // and also ensures play is running
+  root.addEventListener('pointerenter', function(){
+    if(st.visible) tryUnmute();
+  }, {passive:true});
+  root.addEventListener('wheel', function(){
+    if(st.visible) tryUnmute();
+  }, {passive:true});
+  root.addEventListener('touchstart', function(){
+    if(st.visible) tryUnmute();
+  }, {passive:true});
+
+  // Tap the film surface toggles sound if already active
+  root.addEventListener('click', function(e){
+    if(e.target.closest('.cinema-vol')) return;
+    if(!st.active){
+      tryUnmute();
+      activate();
+    } else {
+      pref.muted = !pref.muted;
+      syncMute();
+      if(!pref.muted){
+        var cur = st.layers[st.current];
+        cur.muted = false;
+        cur.play().catch(function(){});
+      }
+    }
+  });
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var nowVisible = en.isIntersecting && en.intersectionRatio >= 0.35;
+        if(nowVisible && !st.visible){
+          st.visible = true;
+          activate();
+        } else if(!nowVisible && st.visible){
+          st.visible = false;
+          deactivate();
+        }
+      });
+    }, { threshold: [0, 0.35, 0.5, 0.7] }).observe(root);
+  } else {
+    st.visible = true;
+    activate();
+  }
+
+  syncMute();
+})();
 
 })();
 </script>
