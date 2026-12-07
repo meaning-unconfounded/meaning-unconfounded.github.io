@@ -1,0 +1,20 @@
+# Cloudflare Pages headers (this file only affects Cloudflare, GitHub ignores it)
+# Security headers on everything
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Access-Control-Allow-Origin: *
+
+# HTML must always revalidate so edits and card ?v= bumps propagate at once
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Heavy media: cached at the edge for a week, etag revalidation after that
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/video/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
