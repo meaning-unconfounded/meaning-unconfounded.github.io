@@ -575,6 +575,18 @@ nav{transition:transform .28s ease}
 .cinema-vol.is-muted{animation:cvpulse 2.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.cinema-vol.is-muted{animation:none}}
 </style>
+<style id="eros-align-fix">
+/* ==== EROS V6.1 ALIGNMENT FIX ====
+   Images scale with the column; standalone images centre themselves.
+   Grid cells, absolutely-positioned engine images and inline icons are
+   untouched (rules only match :only-child standalone images and figures).
+   Full-bleed heroes are repaired inside their own CSS rules above. */
+main img,article img,.wrap img,.page img,body>img{max-width:100%;height:auto}
+main p>img:only-child,main div>img:only-child,main a>img:only-child,article p>img:only-child,article div>img:only-child,article a>img:only-child,body p>img:only-child,body div>img:only-child,body a>img:only-child{display:block;margin-left:auto;margin-right:auto;height:auto}
+main a:has(>img:only-child),article a:has(>img:only-child),body a:has(>img:only-child){display:block;text-align:center}
+main figure,article figure,body figure{margin-left:auto;margin-right:auto;max-width:100%}
+main figure img,article figure img,body figure img{display:block;margin-left:auto;margin-right:auto}
+</style>
 </head>
 <body>
 <nav>
