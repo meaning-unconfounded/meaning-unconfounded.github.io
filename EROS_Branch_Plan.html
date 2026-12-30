@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#160719" name="theme-color"/>
+<title>The EROS Branch Plan 🌱 One root. Many branches.</title>
+<meta content="Don't just buy EROS. Build on it. Claim a name — Gaia, Thoth, Ra, Shen, Na'un — grow your own branch tree. One root, many branches." name="description"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Marcellus&display=swap');
+
+:root {
+  --bg: #12060e;
+  --panel: rgba(40, 12, 32, 0.92);
+  --pink: #ff4d9e;
+  --pink2: #ff8fc4;
+  --silver: #f0eef6;
+  --silver2: #c8c0d4;
+  --gold: #f0c75e;
+  --gold2: #ffd98a;
+  --muted: #b9abc6;
+  --line: rgba(255, 77, 158, 0.22);
+  --line-gold: rgba(240, 199, 94, 0.35);
+  --shadow: 0 18px 50px rgba(0,0,0,.4);
+  --rad: 18px;
+  --font: Inter, system-ui, -apple-system, sans-serif;
+  --display: Marcellus, Cinzel, Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body {
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,77,158,.22), transparent 45%),
+    radial-gradient(ellipse at 90% 40%, rgba(240,199,94,.1), transparent 40%),
+    radial-gradient(ellipse at 10% 80%, rgba(200,180,220,.06), transparent 40%),
+    var(--bg);
+  color: var(--silver);
+  line-height: 1.75;
+  font-size: 17.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+a { color: var(--gold2); text-decoration: none; }
+a:hover { color: var(--pink2); }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 4.2vw, 2rem); color: var(--pink2); margin: 0 0 14px; line-height: 1.25; }
+h2 em { font-style: normal; color: var(--gold); }
+h3 { font-family: var(--display); font-weight: 400; color: var(--gold2); margin: 1.5em 0 .55em; line-height: 1.35; font-size: 1.15rem; }
+ul, ol { margin: 0 0 1.25em; padding-left: 1.45em; }
+li { margin: .4em 0; }
+li::marker { color: var(--pink2); }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .84em; background: rgba(255,77,158,.09);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 2px 6px; word-break: break-all;
+}
+::selection { background: rgba(255,77,158,.45); color: #fff; }
+
+.wrap { width: min(680px, calc(100% - 32px)); margin: 0 auto; }
+.sub { color: var(--muted); margin-bottom: 26px; font-size: 1.05rem; line-height: 1.65; }
+section > :last-child { margin-bottom: 0; }
+
+/* ── Nav & progress ── */
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 10;
+  background: linear-gradient(90deg,#ff5fa8,#cfd6e4,#f5c451); transform-origin: left; transform: scaleX(0); }
+nav { position: sticky; top: 0; z-index: 9; display: flex; gap: 10px; overflow-x: auto; padding: 12px 0;
+  background: rgba(16,4,18,.82); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(245,196,81,.16); box-shadow: 0 10px 34px rgba(0,0,0,.45); }
+nav a { flex: none; padding: 8px 16px; border-radius: 30px; border: 1px solid rgba(255,95,168,.4);
+  background: rgba(255,95,168,.06); color: var(--gold2); text-decoration: none; font-size: 15px; transition: all .2s ease; }
+nav a:hover { background: linear-gradient(100deg,#f5c451,#ffe7a0); color: #1a071d; border-color: transparent; box-shadow: 0 0 20px rgba(245,196,81,.45); }
+
+/* ── Section cards ── */
+section {
+  margin: 26px 0; padding: clamp(28px, 5vw, 42px) clamp(20px, 5vw, 36px);
+  border: 1px solid transparent; border-radius: 28px; overflow-wrap: anywhere;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,95,168,.08), transparent 46%),
+    radial-gradient(ellipse at 88% 100%, rgba(245,196,81,.08), transparent 46%),
+    linear-gradient(rgba(33,10,37,.92), rgba(26,7,29,.92)) padding-box,
+    linear-gradient(140deg, #ff5fa8, rgba(255,95,168,.22) 32%, rgba(245,196,81,.3) 68%, #f5c451) border-box;
+  box-shadow: 0 24px 64px rgba(0,0,0,.5);
+}
+h2 { text-shadow: 0 0 28px rgba(255,143,196,.34), 0 0 72px rgba(240,199,94,.15); }
+
+/* ── Hero ── */
+.hero { padding: clamp(48px, 9vw, 84px) 0 40px; text-align: center; position: relative; }
+.hero::before {
+  content: ""; position: absolute; left: 50%; top: 36%;
+  width: min(580px, 94%); height: 440px; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255,77,158,.34), rgba(240,199,94,.16) 55%, transparent 78%);
+  filter: blur(30px); z-index: -1;
+  animation: heroAura 7s ease-in-out infinite alternate;
+}
+@keyframes heroAura { to { opacity: .5; transform: translate(-50%, -50%) scale(1.12); } }
+.kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px; padding-bottom: 4px;
+}
+.kicker::before { content: ""; width: 26px; height: 2px; background: var(--pink); }
+.kicker::after { content: ""; width: 26px; height: 2px; background: var(--pink); }
+h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2rem, 6vw, 2.85rem);
+  line-height: 1.22; letter-spacing: -.01em;
+  margin: 0 0 18px;
+  background: linear-gradient(115deg, var(--silver) 0%, var(--pink2) 35%, var(--gold) 65%, var(--silver) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 9s linear infinite;
+  filter: drop-shadow(0 0 26px rgba(255,77,158,.3));
+}
+@keyframes shine { to { background-position: 200% center; } }
+.lead { color: var(--silver2); font-size: 1.12rem; line-height: 1.7; max-width: 32rem; margin: 0 auto 24px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 20px 0 10px; }
+.actions span { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--pink2); background: rgba(255,77,158,.08); }
+.actions span:nth-child(odd) { border-color: var(--line-gold); color: var(--gold2); background: rgba(240,199,94,.08); }
+
+/* ── SVG ── */
+.svg-box { margin: 36px auto 12px; max-width: 440px; filter: drop-shadow(0 0 9px #ff5fa866); }
+.svg-box svg { width: 100%; height: auto; display: block; }
+svg text { fill: #fff; text-anchor: middle; font-family: Marcellus, Cinzel, Georgia, serif; }
+
+/* ── Cards ── */
+.grid { list-style: none; display: grid; gap: 14px; margin-bottom: 1.25em; }
+.card { display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 20px; border-radius: var(--rad);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(48,14,38,.9), rgba(22,8,18,.95));
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:hover { border-color: rgba(255,95,168,.55); transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgba(255,95,168,.15), 0 16px 36px rgba(0,0,0,.45), 0 0 46px rgba(255,77,158,.16); }
+.card .ico { width: 52px; height: 52px; flex: none; border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255,77,158,.2), rgba(240,199,94,.12));
+  border: 1px solid var(--line-gold); display: grid; place-items: center; font-size: 1.45rem; }
+.card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 400; color: var(--gold2); margin: 0 0 6px; }
+.card p { color: var(--muted); font-size: .95rem; line-height: 1.6; margin: 0; }
+.badge { display: inline-block; font-size: .66rem; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-left: 7px; vertical-align: middle;
+  background: rgba(240,199,94,.15); color: var(--gold2); border: 1px solid var(--line-gold); }
+.cardlink { display: inline-block; margin-top: 8px; font-size: .88rem; font-weight: 600; color: var(--pink2); }
+.cardlink:hover { color: var(--gold2); }
+
+/* ── Doors ── */
+.doors { display: grid; gap: 14px; margin-top: 8px; }
+.door { padding: 22px 24px; border-radius: var(--rad); border: 1px solid var(--line);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.door:hover { transform: translateY(-3px); border-color: rgba(255,95,168,.55);
+  box-shadow: 0 0 0 1px rgba(255,95,168,.15), 0 16px 36px rgba(0,0,0,.45), 0 0 46px rgba(255,77,158,.16); }
+.door.open { background: linear-gradient(160deg, rgba(200,192,212,.1), rgba(28,10,24,.95)); border-color: rgba(200,192,212,.3); }
+.door.root { background: linear-gradient(160deg, rgba(255,77,158,.18), rgba(28,10,24,.95)); border-color: rgba(255,77,158,.4); }
+.door h3 { font-family: var(--display); margin: 0 0 10px; font-size: 1.2rem; font-weight: 400; }
+.door.open h3 { color: var(--silver); }
+.door.root h3 { color: var(--pink2); }
+.door ul { margin: 12px 0 0; padding-left: 1.2rem; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+.door li { margin: 7px 0; }
+
+/* ── Callout ── */
+.callout { margin: 26px 0; padding: 20px 24px; border-radius: 16px; border: 1px solid var(--line-gold);
+  background: radial-gradient(ellipse at 0% 0%, rgba(255,77,158,.18), transparent 55%),
+              linear-gradient(135deg, rgba(42,14,34,.95), rgba(22,8,18,.95)); }
+.callout p { margin: 0; color: var(--silver2); font-size: 1.02rem; line-height: 1.7; }
+.callout strong { color: var(--gold2); }
+
+/* ── Engine ── */
+.fees { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+@media (max-width: 480px) { .fees { grid-template-columns: 1fr 1fr; } }
+.fee { text-align: center; padding: 16px 10px; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(28,10,24,.85); }
+.fee b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.4rem; color: var(--gold); text-shadow: 0 0 24px rgba(240,199,94,.5); }
+.fee span { font-size: .76rem; color: var(--muted); letter-spacing: .04em; }
+.fees .fee:first-child { border-color: rgba(240,199,94,.55); box-shadow: 0 0 30px rgba(240,199,94,.18); }
+.fees .fee:first-child::after { content: "🔥"; display: block; font-size: 1.05rem; margin-top: 6px; }
+
+/* ── Steps ── */
+.steps { counter-reset: s; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--line); }
+.step:last-child { border-bottom: 0; }
+.step::before { counter-increment: s; content: counter(s, decimal-leading-zero);
+  font-family: var(--display); font-weight: 400; color: var(--pink); font-size: 1.1rem;
+  text-shadow: 0 0 18px rgba(255,77,158,.55); }
+.step h3 { margin: 0 0 5px; font-size: 1.08rem; }
+.step p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+
+/* ── Flywheel ── */
+.wheel { list-style: none; padding: 0; display: grid; gap: 8px; margin: 0 0 1.25em; }
+.wheel li { counter-increment: w; display: flex; gap: 12px; align-items: baseline;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(28,10,24,.7);
+  color: var(--silver2); font-size: .95rem; }
+.wheel li::before { content: counter(w); font-family: var(--display); color: var(--gold); font-size: 1.05rem; }
+
+/* ── Posts ── */
+.post { border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 16px 0;
+  background: var(--panel); white-space: pre-line;
+  font-size: 1rem; color: var(--silver2); line-height: 1.75;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.post:hover { transform: translateY(-3px); border-color: rgba(255,95,168,.55);
+  box-shadow: 0 0 0 1px rgba(255,95,168,.15), 0 16px 36px rgba(0,0,0,.45), 0 0 46px rgba(255,77,158,.16); }
+.post .label { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pink2); margin-bottom: 10px; display: block; }
+button.copy { margin-top: 12px; background: linear-gradient(100deg, var(--gold), var(--gold2));
+  color: #1a0a14; border: 0; border-radius: 999px; padding: 10px 20px;
+  font-weight: 700; font-size: .9rem; cursor: pointer;
+  transition: transform .18s ease, box-shadow .25s ease, filter .2s ease; }
+button.copy:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(245,196,81,.5), 0 12px 28px rgba(0,0,0,.4); filter: saturate(1.15); }
+
+/* ── Buttons ── */
+.btn { display: block; padding: 13px 16px; margin: 12px 0; font-size: .98rem; letter-spacing: .02em;
+  border: 1px solid #ff5fa8; border-radius: 30px; text-align: center; color: #1a071d;
+  background: linear-gradient(100deg,#f5c451,#ffe7a0,#ff9cc8); font-weight: 700;
+  box-shadow: 0 0 22px rgba(245,196,81,.35); transition: transform .18s ease, box-shadow .25s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(245,196,81,.5), 0 12px 28px rgba(0,0,0,.4); }
+.btn.big { display: inline-block; margin: 16px 10px 0; font-size: 1.1rem; padding: 15px 30px; }
+.btn.inline { display: inline-block; margin-top: 10px; font-size: 1.02rem; }
+
+/* ── Library ── */
+.libs { list-style: none; padding: 0; display: grid; gap: 12px; }
+.libs li { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+  border-left: 3px solid var(--pink); background: rgba(28,10,24,.7); }
+.libs b { color: var(--gold2); font-family: var(--display); font-weight: 400; font-size: 1.05rem; display: block; margin-bottom: 4px; }
+.libs span { color: var(--muted); font-size: .9rem; display: block; margin-bottom: 8px; }
+.libs a { font-size: .85rem; }
+
+/* ── Tables ── */
+.tablewrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); background: rgba(22,8,18,.9); }
+table { width: 100%; border-collapse: collapse; min-width: 460px; font-size: .92rem; }
+th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+td { color: var(--silver2); }
+td:first-child { color: var(--silver); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+/* ── Join / footer ── */
+#join { text-align: center; }
+.join-note { text-align: center; margin-top: 24px; color: var(--gold2); font-weight: 700; letter-spacing: .14em; }
+footer { padding: 44px 0 64px; border-top: 1px solid var(--line); text-align: center;
+  font-size: .92rem; color: var(--muted); }
+footer strong { color: var(--gold2); letter-spacing: .06em; }
+.contract { margin-top: 12px; font-family: ui-monospace, monospace; font-size: .82rem; color: var(--silver2); word-break: break-all; }
+
+/* ── Motion ── */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pop { animation: pop .6s ease both; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+.pulse { animation: pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.flow { stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+.float { animation: float 5.5s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 3.4s ease-out infinite; }
+@keyframes ripple { 0% { transform: scale(.55); opacity: 0; } 25% { opacity: .95; } 100% { transform: scale(1.75); opacity: 0; } }
+.spin { animation: spin 12s linear infinite; transform-origin: 180px 145px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@supports (animation-timeline: view()) {
+  main.wrap > section { animation: rise both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  #bar { animation: pg linear; animation-timeline: scroll(); }
+}
+@keyframes rise { from { opacity: .1; transform: translateY(38px) scale(.98); } }
+@keyframes pg { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div id="bar"></div>
+<nav>
+<a href="#start">Start here</a><a href="#idea">The idea</a><a href="#names">The names</a>
+<a href="#engine">The engine</a><a href="#method">The method</a><a href="#outreach">Outreach</a>
+<a href="#library">Library</a><a href="#join">Join us</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+<p class="kicker">The EROS Branch Plan · Participation not spectators</p>
+<h1>🌱 One root. Many branches 🪾<br/>👉 Yours can be one</h1>
+<p class="lead">Don't just buy EROS, bond EROS, stake and lock EROS. Build on it. Claim a name — Gaia, Thoth, Ra, Shen, Na'un — and grow your own branch tree: a mini liquidity web with EROS at the root.</p>
+<div class="actions">
+<span>🌊 Liquidity</span><span>🪢 Bonding</span><span>🕸️ Web</span><span>🌴 Tree</span><span>🪾 Branches</span><span>💡 Idea</span>
+</div>
+
+<!-- Branch tree SVG -->
+<div class="svg-box float">
+<svg aria-label="Five branch coins growing from the EROS root" role="img" viewbox="0 0 360 350">
+<defs>
+<lineargradient id="gGold" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffd98a"></stop><stop offset="100%" stop-color="#f0c75e"></stop>
+</lineargradient>
+</defs>
+<!-- trunk to root -->
+<g fill="none" stroke="#f5c451" stroke-width="3">
+<path class="draw" d="M180 275C180 245 180 225 180 205" pathlength="1"></path>
+</g>
+<!-- five branch lines from root -->
+<g fill="none" stroke-dasharray="7 7" stroke-width="3">
+<path class="flow" d="M180 205C180 165 60 130 60 95" stroke="#f5c451"></path>
+<path class="flow" d="M180 205C180 165 180 130 180 95" stroke="#ff5fa8"></path>
+<path class="flow" d="M180 205C180 165 300 130 300 95" stroke="#c8c0d4"></path>
+<path class="flow" d="M180 205C180 185 70 185 70 150" stroke="#ff5fa8"></path>
+<path class="flow" d="M180 205C180 185 290 185 290 150" stroke="#f5c451"></path>
+</g>
+<!-- branch sub-twigs -->
+<g stroke-width="2" fill="none">
+<path d="M60 95L38 62" stroke="#f5c451"></path><path d="M60 95L60 62" stroke="#f5c451"></path><path d="M60 95L82 62" stroke="#f5c451"></path>
+<path d="M180 95L158 62" stroke="#ff5fa8"></path><path d="M180 95L180 62" stroke="#ff5fa8"></path><path d="M180 95L202 62" stroke="#ff5fa8"></path>
+<path d="M300 95L278 62" stroke="#c8c0d4"></path><path d="M300 95L300 62" stroke="#c8c0d4"></path><path d="M300 95L322 62" stroke="#c8c0d4"></path>
+</g>
+<g fill="#f5c451"><circle class="pop" cx="38" cy="58" r="4"></circle><circle class="pop" cx="60" cy="58" r="4" style="animation-delay:.2s"></circle><circle class="pop" cx="82" cy="58" r="4" style="animation-delay:.4s"></circle></g>
+<g fill="#ff5fa8"><circle class="pop" cx="158" cy="58" r="4" style="animation-delay:.1s"></circle><circle class="pop" cx="180" cy="58" r="4" style="animation-delay:.3s"></circle><circle class="pop" cx="202" cy="58" r="4" style="animation-delay:.5s"></circle></g>
+<g fill="#c8c0d4"><circle class="pop" cx="278" cy="58" r="4" style="animation-delay:.15s"></circle><circle class="pop" cx="300" cy="58" r="4" style="animation-delay:.35s"></circle><circle class="pop" cx="322" cy="58" r="4" style="animation-delay:.55s"></circle></g>
+<!-- branch nodes -->
+<circle class="pop" cx="60" cy="95" fill="#2a0b28" r="30" stroke="#f5c451" stroke-width="2.5" style="animation-delay:.6s"></circle>
+<circle class="pop" cx="180" cy="95" fill="#2a0b28" r="30" stroke="#ff5fa8" stroke-width="2.5" style="animation-delay:.7s"></circle>
+<circle class="pop" cx="300" cy="95" fill="#2a0b28" r="30" stroke="#c8c0d4" stroke-width="2.5" style="animation-delay:.8s"></circle>
+<circle class="pop" cx="70" cy="150" fill="#2a0b28" r="30" stroke="#ff5fa8" stroke-width="2.5" style="animation-delay:.9s"></circle>
+<circle class="pop" cx="290" cy="150" fill="#2a0b28" r="30" stroke="#f5c451" stroke-width="2.5" style="animation-delay:1s"></circle>
+<text style="font-size:12px" x="60" y="100">GAIA</text>
+<text style="font-size:12px" x="180" y="100">THOTH</text>
+<text style="font-size:12px" x="300" y="100">RA</text>
+<text style="font-size:12px" x="70" y="155">SHEN</text>
+<text style="font-size:11px" x="290" y="155">NA'UN</text>
+<!-- root -->
+<circle class="ripple" cx="180" cy="215" r="48" fill="none" stroke="rgba(255,217,138,.55)" stroke-width="1.5"></circle>
+<circle class="ripple" cx="180" cy="215" r="48" fill="none" stroke="rgba(255,77,158,.45)" stroke-width="1.5" style="animation-delay:1.6s"></circle>
+<circle class="pop pulse" cx="180" cy="215" fill="url(#gGold)" r="40" stroke="#ffd98a" stroke-width="2" style="animation-delay:1.4s"></circle>
+<text fill="#1a0a14" font-family="Cinzel,serif" font-size="14" font-weight="800" x="180" y="221">EROS</text>
+<text fill="#c8c0d4" font-size="11" letter-spacing="0.12em" x="180" y="310">THE ROOT · THE BOND · THE ENGINE</text>
+</svg>
+</div>
+</header>
+
+<!-- ═══ READ THIS FIRST ═══ -->
+<section id="start">
+<h2>👋 Read this first</h2>
+<p class="sub">A note to the EROS community — the people opening this file from Telegram.</p>
+<p>You already know what you can do <em>with</em> EROS: buy it, bond it, stake it, lock it, promote it. This plan is about what you can do <em>on</em> EROS — <b>build</b>.</p>
+<p>EROS is a tax coin on PulseChain with 133 live EROS pairs. As prices move and market caps shift, arb bots and market-cap bots trade across those pairs — every taxed trade fires the 5% flow fee, and 2% of it burns. That is the burn engine. It is running right now.</p>
+<p>Transformations like ErosX and 33 EROS reshape EROS itself. A <em>build branch</em> is a different method: you make your own coin. You like the name Ra, Thoth, Shen, Na'un or Gaia — or a god nobody has claimed yet. You choose the supply, you choose the rules, you write the story. Your branch is yours; EROS is the root it grows from.</p>
+<p><b>One root. Many branches. EROS is the bond that holds them together — and one of them can be yours.</b></p>
+<a class="btn inline" href="#idea">See how it works ↓</a>
+</section>
+
+<!-- ═══ THE IDEA ═══ -->
+<section id="idea">
+<h2>The idea in 60 seconds</h2>
+<p class="sub">Liquidity 🌊 · Bonding 🪢 · Web 🕸️ · Tree 🌴 · Branches 🪾</p>
+<ul class="grid">
+<li class="card"><div class="ico">🌳</div><div>
+<h3>The root — EROS</h3>
+<p>A fee-bearing tax coin on PulseChain, 333.3 billion fixed supply, renounced contract, over two years old. Every trade through an EROS pair fires the 5% flow fee: 2% burned, 1% stakers, 1% lock, 1% liquidity. 133 live pairs and counting.</p>
+</div></li>
+<li class="card"><div class="ico">🪾</div><div>
+<h3>The branches — your coin</h3>
+<p>Gaia, Thoth, Ra, Shen, Na'un — myth names, claimed by builders. Each branch coin carries <b>no tax</b>: it trades and flows freely, routes cleanly, and can sit in one-sided V3 liquidity. The tax lives in the root. The flow lives in the branches.</p>
+</div></li>
+<li class="card"><div class="ico">🪢</div><div>
+<h3>The bond — the pair</h3>
+<p>Each branch coin bonds with EROS in a V2 pool. The LP token lands in your wallet — not a treasury, not a developer. You own the edge. Nest the LP tokens level by level into a branching tree: your own mini liquidity web, stacked on PulseDEX rails.</p>
+</div></li>
+</ul>
+<div class="callout">
+<p><strong>Why no tax on branches is the point:</strong> tax-free coins flow — clean routing, one-sided LP, easy discovery on V3-style venues. Every path a trader takes into your branch coin leads back through its EROS pair, and the EROS pair is where the fee fires. Free flow above, burn engine below.</p>
+</div>
+</section>
+
+<!-- ═══ THE NAMES ═══ -->
+<section id="names">
+<h2>Five names, <em>open to claim</em></h2>
+<p class="sub">Narrative makes a project interesting — and promotable. Each name is a story, a community, and a doorway. Claim one and it's yours to build.</p>
+<ul class="grid">
+<li class="card"><div class="ico">🌍</div><div>
+<h3>Gaia <span class="badge">The template</span></h3>
+<p>Earth, where the tree grows. Expansion and the human element. The GAIA × EROS page already shows what a named expansion looks like — study it, then build yours.</p>
+<a class="cardlink" href="https://eros-062cf.pages.dev/GAIA_%C3%97_EROS">Open GAIA × EROS →</a>
+</div></li>
+<li class="card"><div class="ico">📜</div><div>
+<h3>Thoth <span class="badge">Yours to build</span></h3>
+<p>Knowledge, guides, maps, shared records. The natural branch for research, analytics and education content.</p>
+</div></li>
+<li class="card"><div class="ico">☀️</div><div>
+<h3>Ra <span class="badge">Yours to build</span></h3>
+<p>The sun — attention that brings new eyes to the tree. The natural branch for promotion and outreach.</p>
+</div></li>
+<li class="card"><div class="ico">💍</div><div>
+<h3>Shen <span class="badge">Yours to build</span></h3>
+<p>The ring — two sides bonded into one position. The natural branch for the bonding method itself.</p>
+</div></li>
+<li class="card"><div class="ico">🌊</div><div>
+<h3>Na'un <span class="badge">Yours to build</span></h3>
+<p>Primordial waters — the liquidity that carries everything. The natural branch for the liquidity web.</p>
+</div></li>
+</ul>
+<p>Or bring a god nobody has claimed. Any mythology, any world, any word — the root doesn't choose the branches, it holds them.</p>
+</section>
+
+<!-- ═══ THE ENGINE ═══ -->
+<section id="engine">
+<h2>How a branch feeds <em>the burn engine</em></h2>
+<p class="sub">The loop that turns your branch coin's flow into EROS burns.</p>
+<p>Every branch coin runs on <b>two doors</b>:</p>
+<div class="doors">
+<div class="door open">
+<h3>Open door · V3 style</h3>
+<ul>
+<li>COIN / WPLS (or stable) — no tax, clean routing</li>
+<li>One-sided liquidity possible</li>
+<li>Discovery and easy flow for your community</li>
+</ul>
+</div>
+<div class="door root">
+<h3>Root door · V2</h3>
+<ul>
+<li>COIN / EROS — the bond</li>
+<li>LP token issued to your wallet, nestable into the tree</li>
+<li>Trades here can fire the 5% flow fee</li>
+</ul>
+</div>
+</div>
+<h3>The loop</h3>
+<ol>
+<li>Your branch coin trades on the open door — free flow, thin pools, discovery.</li>
+<li>Its price drifts from the root-door pair (COIN/EROS).</li>
+<li>Arb bots see the gap and trade across both doors to close it.</li>
+<li>That routed volume passes through the EROS pair — the 5% fee fires.</li>
+<li>2% burns, permanently. Stakers, lock and liquidity take their share.</li>
+<li>More branches → more pairs → more paths for arb → more fee events.</li>
+</ol>
+<div class="callout">
+<p><strong>The engine's fuel is routed flow.</strong> Branch coins build the roads; arb bots drive the traffic; EROS sits at every junction. Each new branch adds at least one EROS pair to the 133 already live — the burn engine's surface area grows with every name claimed.</p>
+</div>
+<div class="fees">
+<div class="fee"><b>2%</b><span>Burn</span></div>
+<div class="fee"><b>1%</b><span>Stakers</span></div>
+<div class="fee"><b>1%</b><span>Lock</span></div>
+<div class="fee"><b>1%</b><span>Liquidity</span></div>
+</div>
+</section>
+
+<!-- ═══ THE METHOD ═══ -->
+<section id="method">
+<h2>Bridge · Bond · <em>Branch</em></h2>
+<p class="sub">Three moves. The whole method. No new contract — just arrangement.</p>
+<div class="callout">
+<p><strong>Bridge.</strong> Bring tokens to PulseChain through the official bridge. <strong>Bond.</strong> Pair each coin with EROS at equal value in a V2 pool — the LP token is yours. <strong>Branch.</strong> LP tokens are tokens: nest them level by level until one Final Root LP holds the whole tree.</p>
+</div>
+<h3>The mathematics builds the tracks</h3>
+<ul>
+<li><b>N coins → 2N−1 pools → 1 root.</b> Ten coins: ten base pools + nine merges = nineteen pools, one root.</li>
+<li><b>Level 1:</b> EROS + each coin → base LPs. <b>Level 2:</b> pair LP with LP (the TITANX/DRAGONX merge becomes the anchor). <b>Level 3–4:</b> keep nesting. <b>Root:</b> the last merge + the anchor = one Final Root LP.</li>
+<li><b>Thin pools move first.</b> A $100 buy into a $1,000-a-side pool moves the chart about 21% — the same buy in a $100,000 pool moves it 0.2%. Thin is where attention lives.</li>
+</ul>
+<h3>Build your first branch</h3>
+<div class="steps">
+<div class="step"><div><h3>Claim a name</h3><p>Gaia, Thoth, Ra, Shen, Na'un — or one nobody has thought of. Write its story.</p></div></div>
+<div class="step"><div><h3>Publish it</h3><p>Contract address, supply, who holds it. Transparency is the branch's first product.</p></div></div>
+<div class="step"><div><h3>Open both doors</h3><p>COIN/WPLS on V3-style for flow and discovery. COIN/EROS on V2 for the bond and the burn engine.</p></div></div>
+<div class="step"><div><h3>Test small</h3><p>Two pools, one nest, one unwind. Confirm the exit works before you scale. Use V2 pools where you stack — their LP tokens nest.</p></div></div>
+<div class="step"><div><h3>Invite your people</h3><p>Every branch coin gets its own community with its own story — and every branch markets the root. We don't compete. We connect.</p></div></div>
+</div>
+</section>
+
+<!-- ═══ FLYWHEEL ═══ -->
+<section>
+<h2>The flywheel</h2>
+<p class="sub">Price brings them. Building keeps them.</p>
+<ol class="wheel" style="counter-reset: w;">
+<li>Price movement → attention</li>
+<li>Attention → curiosity</li>
+<li>Curiosity → discovery</li>
+<li>Discovery → conviction</li>
+<li>Conviction → participation</li>
+<li>Participation → branches built</li>
+<li>Branches → more pairs, more flow, more burns</li>
+<li>The loop renews — and the web thickens</li>
+</ol>
+<p>Bear builds, bull thickens. The quiet market is when branches are cheapest to grow — and every branch grown now is a road the flow will use later.</p>
+</section>
+
+<!-- ═══ OUTREACH ═══ -->
+<section id="outreach">
+<h2>🌎 The world is our audience</h2>
+<p class="sub">Every conversation is a doorway. Every comment is an opportunity. Every community is a new connection.</p>
+<p>The branch names are myth names — and the myth communities are enormous, active, and already talking about exactly these stories:</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Branch</th><th>Narrative</th><th>Where the audience lives</th></tr></thead>
+<tbody>
+<tr><td>GAIA 🌍</td><td>Earth, the living world</td><td>Flat Earth · nature · ancient-civilization channels</td></tr>
+<tr><td>Thoth 📜</td><td>Knowledge, records, mystery schools</td><td>Annunaki · Egyptology · esoteric research</td></tr>
+<tr><td>Ra ☀️</td><td>The sun, attention, energy</td><td>Space · ancient aliens · alternative history</td></tr>
+<tr><td>Shen 💍</td><td>Eternity, the ring, the bond</td><td>Symbolism · Atlantis · mystery communities</td></tr>
+<tr><td>Na'un 🌊</td><td>Primordial waters, the deep</td><td>Oceans · Atlantis · flood-myth communities</td></tr>
+</tbody>
+</table>
+</div>
+<p>Flat Earth, Annunaki, Giants, Atlantis, UFOs, Aliens, Space — these are huge communities across X, YouTube and social media. The plan books speak their language. Join the conversation, share knowledge, spark curiosity, and let the links do the introduction.</p>
+<h3>Ready-to-post comments</h3>
+<div class="post">
+<span class="label">Myth hook — for Egyptology / Annunaki posts</span>
+Funny thing about the old gods — they're being rebuilt on-chain right now. A community on PulseChain is bonding coins named Thoth, Ra, Shen and Na'un into one shared liquidity tree, with EROS (the bond) at the root. Every branch is a community building its own myth into a market. The whole plan is public:
+https://meaning-unconfounded.github.io/EROS_Liquidity_Tree.html
+Curious what you think — is myth the most underused narrative in crypto?
+<button class="copy" type="button">Copy post</button>
+</div>
+<div class="post">
+<span class="label">Participation hook — for crypto / DeFi posts</span>
+Most tokens want holders. This one wants builders. EROS pays a 5% flow fee on every routed trade (2% burns) — and the community is growing branch coins named Gaia, Thoth, Ra, Shen and Na'un around it. Each branch is a builder's own project. One root, many branches:
+https://meaning-unconfounded.github.io/Architecture_of_Participation.html
+We don't compete. We connect. 💕
+<button class="copy" type="button">Copy post</button>
+</div>
+<div class="post">
+<span class="label">Short — for high-traffic threads</span>
+Don't just hold what someone else builds. Build what you hold. 🌱
+EROS grows a tree: branch coins bond to the root, the root burns 2% of routed flow, the community owns every branch.
+https://meaning-unconfounded.github.io/EROS_Liquidity_Tree.html
+#EROS #PulseChain
+<button class="copy" type="button">Copy post</button>
+</div>
+<div class="post">
+<span class="label">The mantra</span>
+🌱 One root. Many branches 🪾
+👉 Yours can be one
+
+Pick a name. Pair it with EROS. Stack the tree. Invite your people.
+Buy 💸 Bond 🔗 Branch 🌴 Stack 🪴
+
+We don't compete : we connect.
+<button class="copy" type="button">Copy post</button>
+</div>
+<p>Share knowledge first, links second. Every doorway opens easier for someone bringing something interesting.</p>
+</section>
+
+<!-- ═══ LIBRARY ═══ -->
+<section id="library">
+<h2>📚 The plan books</h2>
+<p class="sub">Everything behind this page, in the open.</p>
+<ul class="libs">
+<li>
+<b>The EROS Liquidity Tree</b>
+<span>The master book: Bridge · Bond · Branch, the 19-pool tree, the slippage lab, the exit discipline.</span>
+<a href="https://meaning-unconfounded.github.io/EROS_Liquidity_Tree.html">Open the book →</a>
+</li>
+<li>
+<b>The Architecture of Participation</b>
+<span>The thesis: trust is the product, participation is the engine, the community is the power.</span>
+<a href="https://meaning-unconfounded.github.io/Architecture_of_Participation.html">Open the book →</a>
+</li>
+<li>
+<b>GAIA × EROS</b>
+<span>The named expansion — the working template for a branch coin bonded to the root.</span>
+<a href="https://eros-062cf.pages.dev/GAIA_%C3%97_EROS">Open the book →</a>
+</li>
+<li>
+<b>Doorways</b>
+<span>The tools: dApp, bridge, exchange, guild.</span>
+<a href="https://erosrevival.win/">EROS dApp</a> ·
+<a href="https://bridge.pulsechain.com/">PulseChain bridge</a> ·
+<a href="https://pulsex.com/">PulseX</a> ·
+<a href="https://eros-062cf.pages.dev/EROS_Participation_Guild">Participation Guild</a>
+</li>
+</ul>
+</section>
+
+<!-- ═══ JOIN ═══ -->
+<section id="join">
+<h2>🌱 One root. Many branches 🪾 <em>👉 Yours can be one</em></h2>
+<p class="sub">Pick a name. Pair it with EROS. Stack the tree. Invite your people.</p>
+<div class="actions">
+<span>💸 Buy</span><span>🔗 Bond</span><span>🌴 Branch</span><span>🪴 Stack</span>
+</div>
+<p><b>We don't compete : we connect.</b></p>
+<a class="btn big" href="https://eros-062cf.pages.dev/EROS_Participation_Guild">Join the Participation Guild</a>
+<a class="btn big" href="https://erosrevival.win/">Open the EROS dApp</a>
+<p class="join-note">WE ALL WORK FOR EROS 💕</p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<strong>EROS 💕 · Bridge · Bond · Branch</strong><br/>
+One root. Many branches. Community-owned liquidity.
+<div class="contract">0x0f1B7cfFC37547C5d189B08F255B60aa394C62cf</div>
+</div>
+</footer>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var post = btn.parentElement;
+    var label = post.querySelector('.label');
+    var text = Array.from(post.childNodes)
+      .filter(function(n) { return n.nodeType === 3 || (n.nodeType === 1 && n !== label && !n.matches('button')); })
+      .map(function(n) { return n.textContent; })
+      .join('')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied ✓';
+      setTimeout(function() { btn.textContent = 'Copy post'; }, 1800);
+    }).catch(function() { btn.textContent = 'Select & copy'; });
+  });
+});
+</script>
+</body>
+</html>
